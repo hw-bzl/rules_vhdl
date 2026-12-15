@@ -15,6 +15,7 @@ def _leaf_provider_test_impl(ctx):
     asserts.equals(env, ["leaf.vhd", "leaf_pkg.vhd"], _file_basenames(info.srcs.to_list()))
     asserts.equals(env, ["leaf.dat"], _file_basenames(info.data.to_list()))
     asserts.equals(env, [], info.deps.to_list())
+    asserts.equals(env, {}, info.defines)
     asserts.equals(env, "leaf", info.library)
     asserts.equals(env, "", info.standard)
     asserts.equals(env, "", info.top_entity)
@@ -172,6 +173,28 @@ def _verilog_deps_inherit_through_vhdl_deps_test_impl(ctx):
     )
     return analysistest.end(env)
 
+def _defines_test_impl(ctx):
+    env = analysistest.begin(ctx)
+    target = analysistest.target_under_test(env)
+    info = target[VhdlInfo]
+
+    # The location is expanded against `data`; the rest is kept as written.
+    asserts.equals(
+        env,
+        {
+            "DATA_FILE": "vhdl/tests/leaf.dat",
+            "DEVICE": "NEXUS",
+        },
+        info.defines,
+    )
+
+    return analysistest.end(env)
+
+def _defines_without_2019_test_impl(ctx):
+    env = analysistest.begin(ctx)
+    asserts.expect_failure(env, "`defines` needs `standard = \"2019\"`")
+    return analysistest.end(env)
+
 def _bad_src_extension_test_impl(ctx):
     env = analysistest.begin(ctx)
     asserts.expect_failure(env, "expected .vhd or .vhdl")
@@ -189,6 +212,11 @@ empty_vhdl_library_carries_library_for_verilog_test = analysistest.make(
 )
 verilog_deps_inherit_through_vhdl_deps_test = analysistest.make(
     _verilog_deps_inherit_through_vhdl_deps_test_impl,
+)
+defines_test = analysistest.make(_defines_test_impl)
+defines_without_2019_test = analysistest.make(
+    _defines_without_2019_test_impl,
+    expect_failure = True,
 )
 bad_src_extension_test = analysistest.make(
     _bad_src_extension_test_impl,
@@ -254,6 +282,16 @@ def vhdl_library_test_suite(*, name):
         target_under_test = ":vhdl_consumer_of_mixed",
     )
 
+    defines_test(
+        name = name + "_defines",
+        target_under_test = ":with_defines",
+    )
+
+    defines_without_2019_test(
+        name = name + "_defines_without_2019",
+        target_under_test = ":defines_without_2019",
+    )
+
     bad_src_extension_test(
         name = name + "_bad_src_extension",
         target_under_test = ":bad_src",
@@ -272,6 +310,8 @@ def vhdl_library_test_suite(*, name):
             name + "_verilog_deps_on_vhdl_info",
             name + "_empty_vhdl_library_carries_library_for_verilog",
             name + "_verilog_deps_inherit_through_vhdl_deps",
+            name + "_defines",
+            name + "_defines_without_2019",
             name + "_bad_src_extension",
         ],
     )

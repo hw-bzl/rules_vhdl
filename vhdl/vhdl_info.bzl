@@ -4,6 +4,7 @@ def _vhdl_info_init(
         *,
         srcs = None,
         data = None,
+        defines = None,
         library = "",
         standard = "",
         top_entity = "",
@@ -25,6 +26,8 @@ def _vhdl_info_init(
     Args:
         srcs: depset[File] of VHDL sources. Defaults to `depset()`.
         data: depset[File] of runtime data files. Defaults to `depset()`.
+        defines: dict[str, str] of conditional analysis identifiers, as
+            name to value. Defaults to `{}`.
         library: str VHDL library name. Defaults to `""`.
         standard: str VHDL standard version. Defaults to `""`.
         top_entity: str top-entity name. Defaults to `""`.
@@ -37,6 +40,7 @@ def _vhdl_info_init(
     """
     return {
         "data": data if data != None else depset(),
+        "defines": defines if defines != None else {},
         "deps": deps if deps != None else depset(),
         "library": library,
         "srcs": srcs if srcs != None else depset(),
@@ -49,6 +53,9 @@ VhdlInfo, _new_vhdl_info = provider(
     doc = "VHDL compilation information.",
     fields = {
         "data": "depset[File]: Data files needed during compilation for this target.",
+        "defines": ("dict[str, str]: Conditional analysis identifiers " +
+                    "(VHDL-2019) this target defines, as name to value. " +
+                    "Empty unless `standard` is `2019`."),
         "deps": "depset[VhdlInfo]: Transitive dependency providers.",
         "library": "str: VHDL library name for this target.",
         "srcs": "depset[File]: VHDL source files for this target.",

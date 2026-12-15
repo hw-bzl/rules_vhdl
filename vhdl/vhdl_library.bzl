@@ -26,10 +26,20 @@ def _vhdl_library_impl(ctx):
     # `VhdlInfo.deps` and re-aggregate `verilog_deps` themselves).
     direct_verilog_dep_infos = [dep[VerilogInfo] for dep in ctx.attr.verilog_deps]
 
+    # Conditional analysis is new in VHDL-2019. Earlier revisions have
+    # nothing an identifier could be tested by.
+    if ctx.attr.defines and ctx.attr.standard != "2019":
+        fail("vhdl_library {}: `defines` needs `standard = \"2019\"`, the revision that added conditional analysis.".format(ctx.label))
+    defines = {
+        name: ctx.expand_location(value, targets = ctx.attr.data)
+        for name, value in ctx.attr.defines.items()
+    }
+
     return [
         VhdlInfo(
             srcs = depset(ctx.files.srcs),
             data = depset(ctx.files.data),
+            defines = defines,
             library = ctx.attr.library or ctx.label.name,
             standard = ctx.attr.standard,
             top_entity = ctx.attr.top_entity,
@@ -63,6 +73,12 @@ vhdl_library = rule(
         "data": attr.label_list(
             doc = "Data files needed during compilation or simulation (memory init files, etc.).",
             allow_files = True,
+        ),
+        "defines": attr.string_dict(
+            doc = ("Conditional analysis identifiers, as `NAME: VALUE`, for " +
+                   "the `` `if NAME = \"VALUE\" then `` of VHDL-2019. It is an " +
+                   "error to set them unless `standard` is `2019`. Values are " +
+                   "subject to location expansion against `data`."),
         ),
         "deps": attr.label_list(
             doc = "Other vhdl_library targets this design depends on.",

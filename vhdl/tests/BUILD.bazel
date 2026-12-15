@@ -49,6 +49,25 @@ vhdl_library(
 )
 
 vhdl_library(
+    name = "with_defines",
+    srcs = ["dep_a.vhd"],
+    data = ["leaf.dat"],
+    defines = {
+        "DATA_FILE": "$(execpath leaf.dat)",
+        "DEVICE": "NEXUS",
+    },
+    standard = "2019",
+)
+
+vhdl_library(
+    name = "defines_without_2019",
+    srcs = ["dep_a.vhd"],
+    defines = {"DEVICE": "NEXUS"},
+    standard = "2008",
+    tags = ["manual"],
+)
+
+vhdl_library(
     name = "bad_src",
     srcs = ["invalid.txt"],
     tags = ["manual"],
