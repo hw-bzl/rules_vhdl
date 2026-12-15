@@ -166,13 +166,14 @@
 <pre>
 load("@rules_vhdl//vhdl:vhdl_info.bzl", "VhdlInfo")
 
-VhdlInfo(*, <a href="#VhdlInfo-_init-srcs">srcs</a>, <a href="#VhdlInfo-_init-data">data</a>, <a href="#VhdlInfo-_init-library">library</a>, <a href="#VhdlInfo-_init-standard">standard</a>, <a href="#VhdlInfo-_init-top_entity">top_entity</a>, <a href="#VhdlInfo-_init-deps">deps</a>, <a href="#VhdlInfo-_init-verilog_deps">verilog_deps</a>)
+VhdlInfo(*, <a href="#VhdlInfo-_init-srcs">srcs</a>, <a href="#VhdlInfo-_init-data">data</a>, <a href="#VhdlInfo-_init-defines">defines</a>, <a href="#VhdlInfo-_init-library">library</a>, <a href="#VhdlInfo-_init-standard">standard</a>, <a href="#VhdlInfo-_init-top_entity">top_entity</a>, <a href="#VhdlInfo-_init-deps">deps</a>, <a href="#VhdlInfo-_init-verilog_deps">verilog_deps</a>)
 </pre>
 <p>VHDL compilation information.</p>
 <p><strong>CONSTRUCTOR PARAMETERS</strong></p>
 <div class="table-wrapper"><table><thead><tr><th style="text-align: left">Name</th><th style="text-align: left">Description</th><th style="text-align: left">Default Value</th></tr></thead><tbody>
 <tr><td style="text-align: left"><a id="VhdlInfo-_init-srcs"></a>srcs</td><td style="text-align: left">depset[File] of VHDL sources. Defaults to <code>depset()</code>.</td><td style="text-align: left"><code>None</code></td></tr>
 <tr><td style="text-align: left"><a id="VhdlInfo-_init-data"></a>data</td><td style="text-align: left">depset[File] of runtime data files. Defaults to <code>depset()</code>.</td><td style="text-align: left"><code>None</code></td></tr>
+<tr><td style="text-align: left"><a id="VhdlInfo-_init-defines"></a>defines</td><td style="text-align: left">dict[str, str] of conditional analysis identifiers, as name to value. Defaults to <code>{}</code>.</td><td style="text-align: left"><code>None</code></td></tr>
 <tr><td style="text-align: left"><a id="VhdlInfo-_init-library"></a>library</td><td style="text-align: left">str VHDL library name. Defaults to <code>""</code>.</td><td style="text-align: left"><code>""</code></td></tr>
 <tr><td style="text-align: left"><a id="VhdlInfo-_init-standard"></a>standard</td><td style="text-align: left">str VHDL standard version. Defaults to <code>""</code>.</td><td style="text-align: left"><code>""</code></td></tr>
 <tr><td style="text-align: left"><a id="VhdlInfo-_init-top_entity"></a>top_entity</td><td style="text-align: left">str top-entity name. Defaults to <code>""</code>.</td><td style="text-align: left"><code>""</code></td></tr>
@@ -183,6 +184,7 @@ VhdlInfo(*, <a href="#VhdlInfo-_init-srcs">srcs</a>, <a href="#VhdlInfo-_init-da
 <p><strong>FIELDS</strong></p>
 <div class="table-wrapper"><table><thead><tr><th style="text-align: left">Name</th><th style="text-align: left">Description</th></tr></thead><tbody>
 <tr><td style="text-align: left"><a id="VhdlInfo-data"></a>data</td><td style="text-align: left">depset[File]: Data files needed during compilation for this target.</td></tr>
+<tr><td style="text-align: left"><a id="VhdlInfo-defines"></a>defines</td><td style="text-align: left">dict[str, str]: Conditional analysis identifiers (VHDL-2019) this target defines, as name to value. Empty unless <code>standard</code> is <code>2019</code>.</td></tr>
 <tr><td style="text-align: left"><a id="VhdlInfo-deps"></a>deps</td><td style="text-align: left">depset[VhdlInfo]: Transitive dependency providers.</td></tr>
 <tr><td style="text-align: left"><a id="VhdlInfo-library"></a>library</td><td style="text-align: left">str: VHDL library name for this target.</td></tr>
 <tr><td style="text-align: left"><a id="VhdlInfo-srcs"></a>srcs</td><td style="text-align: left">depset[File]: VHDL source files for this target.</td></tr>
